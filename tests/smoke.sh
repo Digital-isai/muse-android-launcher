@@ -54,10 +54,17 @@ adb shell am set-debug-app --persistent com.android.chrome
 adb shell pm disable-user org.chromium.webview_shell >/dev/null 2>&1
 adb shell am force-stop com.android.chrome
 adb shell am force-stop $PKG
-share "plan_my_trip"; tap_open; sleep 25
+share "plan_my_trip"; tap_open; sleep 15
 T=$(top); echo "Foreground: $T"
 if grep -q "com.android.chrome" <<< "$T"; then pass "Open Muse opens Chrome"; else fail "Open Muse opens Chrome"; fi
 check "Chrome is on muse.ai" "muse.ai"
+LOADED=no
+for i in $(seq 1 15); do
+  if dump | grep -qE 'gets it done|Log in'; then LOADED=yes; break; fi
+  sleep 8
+done
+echo "Muse page loaded: $LOADED after $i tries"
+if [ $LOADED = yes ]; then pass "The Muse sign-in page loads"; else fail "The Muse sign-in page loads"; dump | head -c 3000; echo; fi
 shot 4-browser
 
 for B in com.android.chrome org.chromium.webview_shell com.android.browser; do adb shell pm disable-user $B >/dev/null 2>&1; done
