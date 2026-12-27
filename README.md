@@ -32,6 +32,10 @@ git push origin v1.0.0
 
 These are debug-signed builds. Each build may have a different signature, so uninstall the old version before installing a new one.
 
+## Tests
+
+Every push runs the APK on Android 8, 12 and 15 emulators: launch, dark mode, sharing, rotation, long text, opening the browser and having no browser. Results and screenshots are on the `test-results` branch.
+
 ## Build locally
 
 You need JDK 17, Gradle 8.9 and Android SDK 35.
