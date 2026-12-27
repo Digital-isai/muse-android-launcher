@@ -48,10 +48,16 @@ adb shell settings put system user_rotation 0; sleep 3
 share "$(head -c 60000 /dev/zero | tr '\0' 'a')"
 check "Survives very long shared text" "aaaaaaaaaa"
 
+# Skip Chrome's first-run screens so the page itself is tested.
+adb shell 'echo "chrome --disable-fre --no-first-run --no-default-browser-check" > /data/local/tmp/chrome-command-line'
+adb shell am set-debug-app --persistent com.android.chrome
+adb shell pm disable-user org.chromium.webview_shell >/dev/null 2>&1
+adb shell am force-stop com.android.chrome
 adb shell am force-stop $PKG
-share "plan_my_trip"; tap_open; sleep 15
+share "plan_my_trip"; tap_open; sleep 25
 T=$(top); echo "Foreground: $T"
-if [ -n "$T" ] && ! grep -q "$PKG" <<< "$T"; then pass "Open Muse hands over to the browser"; else fail "Open Muse hands over to the browser"; fi
+if grep -q "com.android.chrome" <<< "$T"; then pass "Open Muse opens Chrome"; else fail "Open Muse opens Chrome"; fi
+check "Chrome is on muse.ai" "muse.ai"
 shot 4-browser
 
 for B in com.android.chrome org.chromium.webview_shell com.android.browser; do adb shell pm disable-user $B >/dev/null 2>&1; done
