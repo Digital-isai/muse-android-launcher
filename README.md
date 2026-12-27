@@ -17,20 +17,15 @@ It asks for no permissions and never sees your password, cookies or chats.
 - It doesn't bypass country limits. If muse.ai isn't open to your account or country, it won't work here either.
 - It has no features of the native iPhone app beyond what the website offers.
 
-## Get the APK
+## Install
 
-1. Push this folder to a GitHub repository, on the `main` branch.
-2. Open **Actions**, then **Build APK**, then the latest run.
-3. Download `muse-launcher-apk`, unzip it and install the APK on your phone.
+1. On your Android phone, download `muse-launcher.apk` from the [latest release](https://github.com/Digital-isai/muse-android-launcher/releases/latest).
+2. Open the file and allow installs from your browser when Android asks.
+3. Open the app and tap **Open Muse**, then sign in with your own Meta account. Meta requires users to be 18 or older.
 
-To publish a release with the APK attached:
+You can also skip the app: open muse.ai in Chrome and choose **Add to Home screen**.
 
-```bash
-git tag v1.0.0
-git push origin v1.0.0
-```
-
-These are debug-signed builds. Each build may have a different signature, so uninstall the old version before installing a new one.
+The APK is debug-signed, and each build may have a different signature. Uninstall the old version before installing a new one.
 
 ## Tests
 
