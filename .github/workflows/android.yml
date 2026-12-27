@@ -100,7 +100,7 @@ jobs:
       - uses: actions/download-artifact@v7
         with:
           name: muse-launcher-apk
-      - run: gh release create "$GITHUB_REF_NAME" muse-launcher.apk --generate-notes
+      - run: gh release create "$GITHUB_REF_NAME" muse-launcher.apk --generate-notes || gh release upload $GITHUB_REF_NAME muse-launcher.apk --clobber
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
