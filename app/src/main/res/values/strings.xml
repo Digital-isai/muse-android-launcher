@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Launcher for Muse</string>
+    <string name="share_label">Send to Muse</string>
+    <string name="heading">What should Muse do?</string>
+    <string name="task_hint">Type a task, or leave this empty</string>
+    <string name="open_muse">Open Muse</string>
+    <string name="copied">Task copied. Long-press in Muse to paste.</string>
+    <string name="no_browser">No browser found. Install or enable Chrome.</string>
+    <string name="disclaimer">Unofficial. Not made by or linked to Meta. Muse opens in your own browser, so this app never sees your login or chats.</string>
+</resources>
