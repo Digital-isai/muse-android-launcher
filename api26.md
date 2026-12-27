@@ -1,0 +1,11 @@
+- PASS: Opens to the home screen
+- PASS: Works in dark mode
+- PASS: Receives shared text
+- PASS: A second share replaces the first
+- PASS: Keeps the text when rotated
+- PASS: Survives very long shared text
+- PASS: Open Muse opens Chrome
+- PASS: Chrome is on muse.ai
+- PASS: The Muse sign-in page loads
+- PASS: Shows a message instead of crashing with no browser
+- PASS: No crashes logged
